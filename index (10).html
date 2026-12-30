@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f2eb">
+<title>FurniturCozy | Rumah Hangat, Hati Nyaman</title>
+<style>
+:root{--cream:#f7f2eb;--paper:#fffdf9;--sand:#e9ddcf;--brown:#76533e;--deep:#4d382b;--sage:#78836b;--muted:#82776d;--line:#e8ded2;--shadow:0 16px 45px #59432b12}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--deep);line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+
+.topbar{background:var(--deep);color:#fff7ed;text-align:center;padding:8px 14px;font-size:12px;letter-spacing:.08em}
+header{position:sticky;top:0;z-index:20;background:#f7f2ebf2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:Georgia,serif;font-size:25px;font-weight:bold;letter-spacing:-1px;color:var(--deep);white-space:nowrap}.logo span{color:#a77d5d}
+nav{display:flex;gap:20px;font-size:13.5px;color:var(--muted);flex-wrap:wrap;justify-content:center}
+nav a:hover{color:var(--brown)}
+.cart{border:0;background:var(--deep);color:white;padding:10px 16px;border-radius:30px;font-weight:600;font-size:13px;white-space:nowrap}
+.cart b{background:#fff;color:var(--deep);border-radius:50%;padding:2px 7px;margin-left:5px}
+
+.wrap{max-width:1180px;margin:auto;padding-left:22px;padding-right:22px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding-top:54px;padding-bottom:64px}
+.eyebrow{color:var(--sage);font-size:12px;letter-spacing:.17em;text-transform:uppercase;font-weight:bold;margin-bottom:12px}
+h1{font:normal clamp(38px,5vw,62px)/1.08 Georgia,serif;letter-spacing:-1.5px;color:var(--deep);margin-bottom:18px}
+.hero p{max-width:490px;color:var(--muted);font-size:15.5px;margin-bottom:26px}
+.btn{display:inline-block;background:var(--brown);color:white;padding:12px 22px;border-radius:3px;font-size:13px;letter-spacing:.04em;border:1px solid var(--brown);transition:.2s}
+.btn:hover{background:var(--deep)}
+.btn.light{background:transparent;color:var(--deep);margin-left:8px}
+.hero-photo{height:430px;position:relative}
+.hero-photo img{width:100%;height:100%;object-fit:cover;border-radius:48% 48% 4px 4px;box-shadow:var(--shadow)}
+.photo-note{position:absolute;bottom:22px;left:-20px;background:var(--paper);padding:13px 18px;box-shadow:var(--shadow);font:italic 15px Georgia,serif}
+
+.features{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0;margin-bottom:24px}
+.feature{display:flex;gap:13px;align-items:center;padding:0 24px;border-right:1px solid var(--line)}.feature:last-child{border:0}
+.feature .ico{font-size:24px}.feature strong{display:block;font:normal 17px Georgia,serif}.feature small{color:var(--muted);font-size:12px}
+
+.section{padding-top:64px;padding-bottom:68px}
+.section.alt{background:#efe7dc}
+.section-head{text-align:center;margin-bottom:34px;max-width:680px;margin-left:auto;margin-right:auto}
+.section h2{font:normal clamp(28px,4vw,40px) Georgia,serif;color:var(--deep)}
+.section-head p{color:var(--muted);margin-top:9px;font-size:14px}
+
+/* Tentang Kami */
+.about-story{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.about-story img{width:100%;height:340px;object-fit:cover;border-radius:8px;box-shadow:var(--shadow)}
+.about-story h3{font:normal 28px Georgia,serif;margin-bottom:12px}
+.about-story p{color:var(--muted);font-size:14.5px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.stat-box{background:var(--paper);border:1px solid var(--line);padding:16px;text-align:center}
+.stat-box strong{display:block;font:bold 24px Georgia,serif;color:var(--brown)}
+.stat-box span{font-size:12px;color:var(--muted)}
+
+/* Koleksi Produk */
+.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:20px 0 30px}
+.filter{background:transparent;border:1px solid var(--line);padding:8px 17px;border-radius:30px;color:var(--muted);font-size:13px}
+.filter.active,.filter:hover{background:var(--deep);border-color:var(--deep);color:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:var(--paper);border:1px solid var(--line);transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.thumb{height:215px;position:relative;overflow:hidden;background:var(--sand)}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.04)}
+.tag{position:absolute;top:12px;left:12px;background:#fffdf0e8;padding:4px 10px;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.card-body{padding:16px;flex:1;display:flex;flex-direction:column}
+.card h3{font:normal 18px Georgia,serif;margin-bottom:6px}
+.desc{color:var(--muted);font-size:12px;margin-bottom:14px;flex:1}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-weight:bold;color:var(--brown);font-size:14px}
+.add{background:transparent;border:1px solid var(--brown);color:var(--brown);padding:7px 10px;font-size:11px}
+.add:hover{background:var(--brown);color:white}
+
+/* Komparasi */
+.compare-controls{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:680px;margin:0 auto 24px}
+.compare-controls label{font-size:12px;font-weight:bold;margin-bottom:6px;display:block;color:var(--deep)}
+.compare-controls select{width:100%;padding:11px 12px;border:1px solid var(--line);background:var(--paper);font-size:14px;color:var(--deep)}
+.table-wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:13.5px}
+th,td{padding:14px 18px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#efe7dc;font-family:Georgia,serif;font-weight:normal;font-size:16px;color:var(--deep)}
+tr:last-child td{border-bottom:0}
+td.label-col{font-weight:bold;color:var(--muted);width:26%}
+.cmp-img{width:120px;height:90px;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+
+/* Artikel */
+.articles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.art-card{background:var(--paper);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.art-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.art-card img{width:100%;height:190px;object-fit:cover}
+.art-body{padding:20px;flex:1;display:flex;flex-direction:column}
+.art-meta{font-size:11px;color:var(--sage);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;font-weight:bold}
+.art-body h3{font:normal 19px/1.3 Georgia,serif;margin-bottom:10px;color:var(--deep)}
+.art-body p{font-size:13px;color:var(--muted);margin-bottom:16px;flex:1}
+.art-link{font-size:12px;font-weight:bold;color:var(--brown);border-bottom:1px solid var(--brown);align-self:flex-start;padding-bottom:2px}
+
+/* FAQ */
+.faq-list{max-width:780px;margin:0 auto}
+.faq-item{background:var(--paper);border:1px solid var(--line);margin-bottom:10px}
+.faq-item summary{padding:16px 20px;cursor:pointer;font-weight:bold;font-size:14px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.faq-item summary::after{content:"+";font-size:18px;color:var(--brown)}
+.faq-item[open] summary::after{content:"−"}
+.faq-item p{padding:0 20px 16px;font-size:13.5px;color:var(--muted)}
+
+/* Kontak */
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
+.info,.contact{background:var(--paper);padding:30px;border:1px solid var(--line)}
+.info h3,.contact h3{font:normal 24px Georgia,serif;margin-bottom:20px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.row span:first-child{color:var(--muted)}.row span:last-child{text-align:right;font-weight:600}
+label{display:block;font-size:12px;margin:12px 0 5px}
+input,textarea{width:100%;padding:12px;border:1px solid var(--line);background:#fffefa;font:14px Arial;color:var(--deep)}
+textarea{resize:vertical}
+.contact button{margin-top:14px;width:100%}
+
+footer{background:var(--deep);color:#f7f0e8;padding:30px 20px;text-align:center;font-size:12px}
+footer a{text-decoration:underline;color:#e9c8a8}
+
+/* Cart Drawer & Toast */
+.overlay{position:fixed;inset:0;background:#20170f77;z-index:30;display:none;justify-content:flex-end}
+.overlay.open{display:flex}
+.drawer{background:var(--paper);width:min(420px,100%);height:100%;padding:24px;display:flex;flex-direction:column}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}
+.drawer h3{font:normal 24px Georgia,serif}
+.close{border:0;background:none;font-size:27px;color:var(--deep)}
+.items{overflow:auto;flex:1;padding:16px 0}
+.cart-item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.cart-item small{display:block;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{border:1px solid var(--line);background:var(--cream);width:25px;height:25px}
+.total{display:flex;justify-content:space-between;font-weight:bold;padding:16px 0;border-top:1px solid var(--line)}
+.checkout{width:100%;background:#4c9b65;color:white;border:0;padding:14px;font-weight:bold}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--deep);color:white;padding:11px 18px;border-radius:30px;font-size:12px;opacity:0;transition:.2s;z-index:50;pointer-events:none}
+.toast.show{opacity:1}
+
+@media(max-width:960px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .articles-grid{grid-template-columns:1fr 1fr}
+  .about-story,.about-inner{grid-template-columns:1fr}
+  .hero{gap:28px}.hero-photo{height:350px}
+}
+@media(max-width:640px){
+  .nav{flex-wrap:wrap}
+  .nav nav{order:3;width:100%;gap:14px;font-size:12px}
+  .hero{grid-template-columns:1fr;padding-top:32px}
+  .hero-photo{height:300px;margin-left:14px}.photo-note{left:-14px}
+  .features{grid-template-columns:1fr;gap:14px}.feature{border:0;padding:0 6px}
+  .grid,.articles-grid,.compare-controls,.stats{grid-template-columns:1fr}
+  .thumb{height:190px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">PILIHAN FURNITUR NATURAL • BIKIN RUMAH TERASA LEBIH HANGAT</div>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#home">Furnitur<span>Cozy.</span></a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#tentang">Tentang Kami</a>
+      <a href="#koleksi">Koleksi</a>
+      <a href="#komparasi">Komparasi</a>
+      <a href="#artikel">Artikel</a>
+      <a href="#faq">FAQ</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <button class="cart" id="openCart">Keranjang <b id="count">0</b></button>
+  </div>
+</header>
+
+<main>
+  <!-- HOME / HERO -->
+  <section class="hero wrap" id="home">
+    <div>
+      <div class="eyebrow">A little comfort for your home</div>
+      <h1>Rumah nyaman,<br>cerita lebih hangat.</h1>
+      <p>Temukan furnitur dan dekorasi bernuansa natural yang membuat setiap sudut rumah terasa tenang, rapi, dan menyenangkan.</p>
+      <a class="btn" href="#koleksi">JELAJAHI KOLEKSI</a>
+      <a class="btn light" href="#komparasi">BANDINGKAN PRODUK</a>
+    </div>
+    <div class="hero-photo">
+      <img id="heroImage" alt="Inspirasi ruang tamu cozy">
+      <div class="photo-note">Sederhana, hangat, dan penuh cerita.</div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="features">
+      <div class="feature"><span class="ico">✧</span><div><strong>Desain timeless</strong><small>Minimalis dan mudah dipadukan</small></div></div>
+      <div class="feature"><span class="ico">⌂</span><div><strong>Nuansa natural</strong><small>Warna lembut untuk rumah cozy</small></div></div>
+      <div class="feature"><span class="ico">♡</span><div><strong>Pesan praktis</strong><small>Checkout langsung melalui WhatsApp</small></div></div>
+    </section>
+  </div>
+
+  <!-- TENTANG KAMI -->
+  <section class="section alt" id="tentang">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Cerita Kami</div>
+        <h2>Tentang Kami</h2>
+        <p>Menghadirkan kehangatan alam ke dalam setiap ruang tinggal Anda.</p>
+      </div>
+      <div class="about-story">
+        <img id="inspirationImage" alt="Inspirasi sudut ruang cozy">
+        <div>
+          <h3>Ruang yang nyaman dimulai dari detail sederhana.</h3>
+          <p><strong>FurniturCozy</strong> hadir sebagai kurator furnitur dan dekorasi rumah bernuansa bumi (*earth tone*). Kami memadukan material kayu solid, rotan alami, dan kain linen lembut untuk menciptakan suasana rumah yang menenangkan di tengah aktivitas harian.</p>
+          <p>Setiap produk dipilih dengan perhatian pada fungsi, kerapian desain, dan kemudahan perawatan sehingga cocok untuk rumah keluarga, hunian minimalis, maupun sudut kerja di rumah.</p>
+          <div class="stats">
+            <div class="stat-box"><strong>50+</strong><span>Koleksi Pilihan</span></div>
+            <div class="stat-box"><strong>100%</strong><span>Nuansa Natural</span></div>
+            <div class="stat-box"><strong>24/7</strong><span>Konsultasi WA</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KOLEKSI PRODUK -->
+  <section class="section wrap" id="koleksi">
+    <div class="section-head">
+      <div class="eyebrow">Temukan yang kamu suka</div>
+      <h2>Koleksi Pilihan</h2>
+      <p>Sentuhan kecil untuk menghadirkan suasana rumah yang lebih nyaman.</p>
+    </div>
+    <div class="filters">
+      <button class="filter active" data-cat="all">Semua</button>
+      <button class="filter" data-cat="sofa">Sofa &amp; Kursi</button>
+      <button class="filter" data-cat="meja">Meja &amp; Rak</button>
+      <button class="filter" data-cat="dekorasi">Lampu &amp; Dekorasi</button>
+    </div>
+    <div class="grid" id="products"></div>
+  </section>
+
+  <!-- KOMPARASI PRODUK -->
+  <section class="section alt" id="komparasi">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Pilih dengan tepat</div>
+        <h2>Komparasi Produk</h2>
+        <p>Bandingkan harga, material, dimensi, dan garansi dari dua produk pilihan Anda secara berdampingan.</p>
+      </div>
+      <div class="compare-controls">
+        <div>
+          <label for="cmpA">Produk 1</label>
+          <select id="cmpA"></select>
+        </div>
+        <div>
+          <label for="cmpB">Produk 2</label>
+          <select id="cmpB"></select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="compareTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTIKEL & INSPIRASI -->
+  <section class="section wrap" id="artikel">
+    <div class="section-head">
+      <div class="eyebrow">Wawasan &amp; Inspirasi</div>
+      <h2>Artikel Terbaru</h2>
+      <p>Tips menata ruang, memilih warna hangat, dan merawat furnitur agar tahan lama.</p>
+    </div>
+    <div class="articles-grid" id="articlesGrid"></div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section alt" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Tanya Jawab</div>
+        <h2>Pertanyaan Umum (FAQ)</h2>
+        <p>Informasi seputar pemesanan, pengiriman, dan perawatan produk.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Bagaimana cara memesan produk di FurniturCozy?</summary>
+          <p>Klik tombol <strong>+ Keranjang</strong> pada produk yang diinginkan, lalu buka ikon Keranjang di kanan atas dan pilih <strong>Checkout via WhatsApp</strong> untuk konfirmasi ketersediaan dan ongkir.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Apakah melayani pengiriman ke luar kota Tanah Grogot?</summary>
+          <p>Ya, kami dapat membantu koordinasi pengiriman dengan ekspedisi kargo terpercaya sesuai kota tujuan Anda.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Apakah warna asli produk sama dengan ilustrasi?</summary>
+          <p>Kami menjaga nuansa warna natural (*cream*, *brown*, dan *sage*), namun sedikit perbedaan dapat terjadi karena pencahayaan ruangan dan pengaturan layar perangkat.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK & PROFIL -->
+  <section class="section wrap" id="kontak">
+    <div class="section-head">
+      <div class="eyebrow">Kenali kami</div>
+      <h2>Profil &amp; Kontak</h2>
+      <p>Terima kasih sudah berkunjung ke FurniturCozy.</p>
+    </div>
+    <div class="about-inner">
+      <div class="info">
+        <h3>Profil Pengelola</h3>
+        <div class="row"><span>Nama</span><span>Nabila Putri</span></div>
+        <div class="row"><span>NIM</span><span>2511102451020</span></div>
+        <div class="row"><span>Program Studi</span><span>Agribisnis</span></div>
+        <div class="row"><span>Email</span><span>putribilaa362@gmail.com</span></div>
+        <div class="row"><span>WhatsApp</span><span>083153452509</span></div>
+        <div class="row"><span>Lokasi</span><span>Tanah Grogot</span></div>
+      </div>
+      <div class="contact">
+        <h3>Ada yang ingin ditanyakan?</h3>
+        <form id="contactForm">
+          <label for="name">Nama Anda</label>
+          <input id="name" required placeholder="Masukkan nama">
+          <label for="message">Pesan</label>
+          <textarea id="message" rows="4" required placeholder="Tulis pesan atau produk yang ingin ditanyakan..."></textarea>
+          <button class="btn" type="submit">KIRIM VIA WHATSAPP</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 <b>FurniturCozy</b> · Dikelola oleh Nabila Putri · Tanah Grogot<br>
+  Email: <a href="mailto:putribilaa362@gmail.com">putribilaa362@gmail.com</a> · WhatsApp: <a href="https://wa.me/6283153452509">083153452509</a>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay">
+  <aside class="drawer">
+    <div class="drawer-head">
+      <h3>Keranjang belanja</h3>
+      <button class="close" id="closeCart" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="items" id="cartItems"></div>
+    <div class="total"><span>Total</span><span id="total">Rp 0</span></div>
+    <button class="checkout" id="checkout">Checkout via WhatsApp</button>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const IMAGES = {"ruang": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20500%22%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22500%22%20fill%3D%22%23e9ddcf%22/%3E%0A%20%20%3Crect%20x%3D%220%22%20y%3D%22340%22%20width%3D%22600%22%20height%3D%22160%22%20fill%3D%22%23d8c6b2%22/%3E%0A%20%20%3Ccircle%20cx%3D%22460%22%20cy%3D%22110%22%20r%3D%2265%22%20fill%3D%22%23fff7ed%22%20opacity%3D%220.7%22/%3E%0A%20%20%3Cpath%20d%3D%22M120%20340%20L120%20140%20A100%20100%200%200%201%20320%20140%20L320%20340%20Z%22%20fill%3D%22%23f7f2eb%22%20opacity%3D%220.65%22/%3E%0A%20%20%3Crect%20x%3D%22110%22%20y%3D%22250%22%20width%3D%22380%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%2376533e%22/%3E%0A%20%20%3Crect%20x%3D%2290%22%20y%3D%22280%22%20width%3D%2250%22%20height%3D%2290%22%20rx%3D%2214%22%20fill%3D%22%235e4130%22/%3E%0A%20%20%3Crect%20x%3D%22460%22%20y%3D%22280%22%20width%3D%2250%22%20height%3D%2290%22%20rx%3D%2214%22%20fill%3D%22%235e4130%22/%3E%0A%20%20%3Crect%20x%3D%22130%22%20y%3D%22310%22%20width%3D%22165%22%20height%3D%2260%22%20rx%3D%2212%22%20fill%3D%22%23a77d5d%22/%3E%0A%20%20%3Crect%20x%3D%22305%22%20y%3D%22310%22%20width%3D%22165%22%20height%3D%2260%22%20rx%3D%2212%22%20fill%3D%22%23a77d5d%22/%3E%0A%20%20%3Crect%20x%3D%22145%22%20y%3D%22265%22%20width%3D%2275%22%20height%3D%2255%22%20rx%3D%2210%22%20fill%3D%22%23fffdf9%22%20transform%3D%22rotate%28-6%20182%20292%29%22/%3E%0A%20%20%3Crect%20x%3D%22385%22%20y%3D%22265%22%20width%3D%2275%22%20height%3D%2255%22%20rx%3D%2210%22%20fill%3D%22%2378836b%22%20transform%3D%22rotate%286%20422%20292%29%22/%3E%0A%20%20%3Cellipse%20cx%3D%22300%22%20cy%3D%22415%22%20rx%3D%22120%22%20ry%3D%2222%22%20fill%3D%22%234d382b%22%20opacity%3D%220.18%22/%3E%0A%20%20%3Crect%20x%3D%22200%22%20y%3D%22395%22%20width%3D%22200%22%20height%3D%2214%22%20rx%3D%226%22%20fill%3D%22%2376533e%22/%3E%0A%20%20%3Crect%20x%3D%22225%22%20y%3D%22409%22%20width%3D%2212%22%20height%3D%2235%22%20fill%3D%22%234d382b%22/%3E%0A%20%20%3Crect%20x%3D%22363%22%20y%3D%22409%22%20width%3D%2212%22%20height%3D%2235%22%20fill%3D%22%234d382b%22/%3E%0A%20%20%3Crect%20x%3D%22480%22%20y%3D%22195%22%20width%3D%2244%22%20height%3D%2248%22%20rx%3D%226%22%20fill%3D%22%23a77d5d%22/%3E%0A%20%20%3Cpath%20d%3D%22M502%20195%20Q470%20150%20455%20120%20Q495%20140%20502%20195%20Z%22%20fill%3D%22%2378836b%22/%3E%0A%20%20%3Cpath%20d%3D%22M502%20195%20Q502%20135%20505%20100%20Q522%20140%20502%20195%20Z%22%20fill%3D%22%235f6b53%22/%3E%0A%20%20%3Cpath%20d%3D%22M502%20195%20Q535%20150%20550%20125%20Q520%20155%20502%20195%20Z%22%20fill%3D%22%2378836b%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22472%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-style%3D%22italic%22%20font-size%3D%2216%22%20fill%3D%22%235e4130%22%3ERuang%20Tamu%20Natural%20%26amp%3B%20Hangat%3C/text%3E%0A%3C/svg%3E", "dapur": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20400%22%3E%0A%20%20%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%23dfd2c3%22/%3E%0A%20%20%3Crect%20x%3D%220%22%20y%3D%22290%22%20width%3D%22600%22%20height%3D%22110%22%20fill%3D%22%23cbb9a4%22/%3E%0A%20%20%3Crect%20x%3D%2280%22%20y%3D%22130%22%20width%3D%22260%22%20height%3D%2212%22%20rx%3D%223%22%20fill%3D%22%2376533e%22/%3E%0A%20%20%3Crect%20x%3D%22110%22%20y%3D%2280%22%20width%3D%2240%22%20height%3D%2250%22%20rx%3D%224%22%20fill%3D%22%23fffdf9%22/%3E%0A%20%20%3Crect%20x%3D%22160%22%20y%3D%2295%22%20width%3D%2232%22%20height%3D%2235%22%20rx%3D%224%22%20fill%3D%22%2378836b%22/%3E%0A%20%20%3Ccircle%20cx%3D%22245%22%20cy%3D%22105%22%20r%3D%2225%22%20fill%3D%22%23a77d5d%22/%3E%0A%20%20%3Cline%20x1%3D%22450%22%20y1%3D%220%22%20x2%3D%22450%22%20y2%3D%22110%22%20stroke%3D%22%234d382b%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Cpath%20d%3D%22M405%20155%20L495%20155%20L470%20110%20L430%20110%20Z%22%20fill%3D%22%2376533e%22/%3E%0A%20%20%3Ccircle%20cx%3D%22450%22%20cy%3D%22160%22%20r%3D%2218%22%20fill%3D%22%23fff7ed%22%20opacity%3D%220.9%22/%3E%0A%20%20%3Crect%20x%3D%22360%22%20y%3D%22245%22%20width%3D%22180%22%20height%3D%2212%22%20rx%3D%225%22%20fill%3D%22%2376533e%22/%3E%0A%20%20%3Crect%20x%3D%22385%22%20y%3D%22257%22%20width%3D%2212%22%20height%3D%2275%22%20fill%3D%22%234d382b%22/%3E%0A%20%20%3Crect%20x%3D%22503%22%20y%3D%22257%22%20width%3D%2212%22%20height%3D%2275%22%20fill%3D%22%234d382b%22/%3E%0A%20%20%3Crect%20x%3D%22435%22%20y%3D%22205%22%20width%3D%2230%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%23fffdf9%22/%3E%0A%20%20%3Cpath%20d%3D%22M450%20205%20Q435%20170%20420%20155%22%20stroke%3D%22%2378836b%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M450%20205%20Q465%20175%20480%20160%22%20stroke%3D%22%235f6b53%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Ctext%20x%3D%22300%22%20y%3D%22365%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-style%3D%22italic%22%20font-size%3D%2216%22%20fill%3D%22%234d382b%22%3ESudut%20Kecil%20Penuh%20Cerita%3C/text%3E%0A%3C/svg%3E"};
+const PRODUCTS = [{"id": 1, "name": "Sofa Linen Hangat", "cat": "sofa", "tag": "Terlaris", "price": 2450000, "material": "Linen & Kayu Solid", "dimensi": "150 x 80 x 78 cm", "garansi": "2 Tahun", "desc": "Sofa 2 dudukan berbahan linen lembut dengan rangka kayu solid.", "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23ede3d7%22/%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%22200%22%20cy%3D%22235%22%20rx%3D%22115%22%20ry%3D%2218%22%20fill%3D%22%234d382b%22%20opacity%3D%220.12%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2285%22%20y%3D%22135%22%20width%3D%22230%22%20height%3D%2270%22%20rx%3D%2218%22%20fill%3D%22%2376533e%22/%3E%3Crect%20x%3D%2270%22%20y%3D%22155%22%20width%3D%2235%22%20height%3D%2262%22%20rx%3D%2210%22%20fill%3D%22%234d382b%22/%3E%3Crect%20x%3D%22295%22%20y%3D%22155%22%20width%3D%2235%22%20height%3D%2262%22%20rx%3D%2210%22%20fill%3D%22%234d382b%22/%3E%3Crect%20x%3D%22105%22%20y%3D%22175%22%20width%3D%2290%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23fffdf9%22%20opacity%3D%220.35%22/%3E%3Crect%20x%3D%22205%22%20y%3D%22175%22%20width%3D%2290%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23fffdf9%22%20opacity%3D%220.35%22/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22275%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2213%22%20fill%3D%22%234d382b%22%20opacity%3D%220.8%22%3ESofa%20Linen%20Hangat%3C/text%3E%0A%20%20%20%20%3C/svg%3E"}, {"id": 2, "name": "Kursi Santai Rotan", "cat": "sofa", "tag": "Natural", "price": 850000, "material": "Rotan Alami & Jati", "dimensi": "65 x 68 x 76 cm", "garansi": "1 Tahun", "desc": "Kursi santai bergaya minimalis dengan anyaman rotan alami.", "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23e8dfd2%22/%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%22200%22%20cy%3D%22235%22%20rx%3D%22115%22%20ry%3D%2218%22%20fill%3D%22%234d382b%22%20opacity%3D%220.12%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%22140%22%20y%3D%22100%22%20width%3D%22120%22%20height%3D%2275%22%20rx%3D%2218%22%20fill%3D%22%23a77d5d%22/%3E%3Crect%20x%3D%22125%22%20y%3D%22165%22%20width%3D%22150%22%20height%3D%2224%22%20rx%3D%228%22%20fill%3D%22%234d382b%22/%3E%3Crect%20x%3D%22142%22%20y%3D%22189%22%20width%3D%2212%22%20height%3D%2248%22%20fill%3D%22%2376533e%22/%3E%3Crect%20x%3D%22246%22%20y%3D%22189%22%20width%3D%2212%22%20height%3D%2248%22%20fill%3D%22%2376533e%22/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22275%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2213%22%20fill%3D%22%234d382b%22%20opacity%3D%220.8%22%3EKursi%20Santai%20Rotan%3C/text%3E%0A%20%20%20%20%3C/svg%3E"}, {"id": 3, "name": "Meja Kopi Kayu Jati", "cat": "meja", "tag": "Favorit", "price": 1150000, "material": "Kayu Jati Finishing Matte", "dimensi": "100 x 55 x 42 cm", "garansi": "3 Tahun", "desc": "Meja kopi finishing matte natural untuk mempercantik ruang tamu.", "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23e5d8c8%22/%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%22200%22%20cy%3D%22235%22%20rx%3D%22115%22%20ry%3D%2218%22%20fill%3D%22%234d382b%22%20opacity%3D%220.12%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2290%22%20y%3D%22145%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%2376533e%22/%3E%3Crect%20x%3D%22115%22%20y%3D%22163%22%20width%3D%2214%22%20height%3D%2272%22%20fill%3D%22%234d382b%22/%3E%3Crect%20x%3D%22271%22%20y%3D%22163%22%20width%3D%2214%22%20height%3D%2272%22%20fill%3D%22%234d382b%22/%3E%3Crect%20x%3D%22135%22%20y%3D%22195%22%20width%3D%22130%22%20height%3D%228%22%20rx%3D%223%22%20fill%3D%22%2376533e%22%20opacity%3D%220.7%22/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22275%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2213%22%20fill%3D%22%234d382b%22%20opacity%3D%220.8%22%3EMeja%20Kopi%20Kayu%20Jati%3C/text%3E%0A%20%20%20%20%3C/svg%3E"}, {"id": 4, "name": "Rak Buku Minimalis", "cat": "meja", "tag": "Rapi", "price": 975000, "material": "Kayu Mahoni Solid", "dimensi": "80 x 30 x 120 cm", "garansi": "2 Tahun", "desc": "Rak kayu 3 tingkat yang kokoh dan hemat tempat untuk sudut baca.", "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23ece4d9%22/%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%22200%22%20cy%3D%22235%22%20rx%3D%22115%22%20ry%3D%2218%22%20fill%3D%22%234d382b%22%20opacity%3D%220.12%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%22120%22%20y%3D%2265%22%20width%3D%22160%22%20height%3D%22170%22%20rx%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%234d382b%22%20stroke-width%3D%2210%22/%3E%3Crect%20x%3D%22125%22%20y%3D%22118%22%20width%3D%22150%22%20height%3D%228%22%20fill%3D%22%2378836b%22/%3E%3Crect%20x%3D%22125%22%20y%3D%22172%22%20width%3D%22150%22%20height%3D%228%22%20fill%3D%22%2378836b%22/%3E%3Crect%20x%3D%22145%22%20y%3D%2288%22%20width%3D%2225%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22%2378836b%22/%3E%3Crect%20x%3D%22220%22%20y%3D%22138%22%20width%3D%2232%22%20height%3D%2234%22%20rx%3D%224%22%20fill%3D%22%23a77d5d%22/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22275%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2213%22%20fill%3D%22%234d382b%22%20opacity%3D%220.8%22%3ERak%20Buku%20Minimalis%3C/text%3E%0A%20%20%20%20%3C/svg%3E"}, {"id": 5, "name": "Lampu Meja Hangat", "cat": "dekorasi", "tag": "Cozy", "price": 325000, "material": "Kain Linen & Kayu", "dimensi": "22 x 22 x 38 cm", "garansi": "6 Bulan", "desc": "Lampu meja dengan cahaya warm white yang menenangkan di malam hari.", "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23f0e8dc%22/%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%22200%22%20cy%3D%22235%22%20rx%3D%22115%22%20ry%3D%2218%22%20fill%3D%22%234d382b%22%20opacity%3D%220.12%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M150%20135%20L250%20135%20L228%2080%20L172%2080%20Z%22%20fill%3D%22%23a77d5d%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22140%22%20r%3D%2214%22%20fill%3D%22%23fff7ed%22/%3E%3Crect%20x%3D%22195%22%20y%3D%22145%22%20width%3D%2210%22%20height%3D%2285%22%20fill%3D%22%234d382b%22/%3E%3Cellipse%20cx%3D%22200%22%20cy%3D%22230%22%20rx%3D%2245%22%20ry%3D%2210%22%20fill%3D%22%23a77d5d%22/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22275%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2213%22%20fill%3D%22%234d382b%22%20opacity%3D%220.8%22%3ELampu%20Meja%20Hangat%3C/text%3E%0A%20%20%20%20%3C/svg%3E"}, {"id": 6, "name": "Vas Keramik Cream", "cat": "dekorasi", "tag": "Estetik", "price": 165000, "material": "Keramik Matte", "dimensi": "14 x 14 x 24 cm", "garansi": "Non-Garansi", "desc": "Vas keramik bernuansa lembut cocok dipadukan dengan daun kering.", "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23e7ded3%22/%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%22200%22%20cy%3D%22235%22%20rx%3D%22115%22%20ry%3D%2218%22%20fill%3D%22%234d382b%22%20opacity%3D%220.12%22/%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%22200%22%20cy%3D%22185%22%20rx%3D%2246%22%20ry%3D%2252%22%20fill%3D%22%23c9b59e%22/%3E%3Crect%20x%3D%22182%22%20y%3D%22108%22%20width%3D%2236%22%20height%3D%2234%22%20rx%3D%226%22%20fill%3D%22%23c9b59e%22/%3E%3Cpath%20d%3D%22M200%20108%20Q175%2070%20155%2058%22%20stroke%3D%22%2378836b%22%20stroke-width%3D%226%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M200%20108%20Q220%2075%20242%2062%22%20stroke%3D%22%235f6b53%22%20stroke-width%3D%226%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22275%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2213%22%20fill%3D%22%234d382b%22%20opacity%3D%220.8%22%3EVas%20Keramik%20Cream%3C/text%3E%0A%20%20%20%20%3C/svg%3E"}, {"id": 7, "name": "Sofa Sudut Nyaman", "cat": "sofa", "tag": "Baru", "price": 3200000, "material": "Fabric Premium & Kayu", "dimensi": "210 x 140 x 80 cm", "garansi": "3 Tahun", "desc": "Sofa sudut empuk berwarna bumi untuk kumpul keluarga lebih hangat.", "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23e4d9cc%22/%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%22200%22%20cy%3D%22235%22%20rx%3D%22115%22%20ry%3D%2218%22%20fill%3D%22%234d382b%22%20opacity%3D%220.12%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2285%22%20y%3D%22135%22%20width%3D%22230%22%20height%3D%2270%22%20rx%3D%2218%22%20fill%3D%22%2378836b%22/%3E%3Crect%20x%3D%2270%22%20y%3D%22155%22%20width%3D%2235%22%20height%3D%2262%22%20rx%3D%2210%22%20fill%3D%22%234d382b%22/%3E%3Crect%20x%3D%22295%22%20y%3D%22155%22%20width%3D%2235%22%20height%3D%2262%22%20rx%3D%2210%22%20fill%3D%22%234d382b%22/%3E%3Crect%20x%3D%22105%22%20y%3D%22175%22%20width%3D%2290%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23fffdf9%22%20opacity%3D%220.35%22/%3E%3Crect%20x%3D%22205%22%20y%3D%22175%22%20width%3D%2290%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23fffdf9%22%20opacity%3D%220.35%22/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22275%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2213%22%20fill%3D%22%234d382b%22%20opacity%3D%220.8%22%3ESofa%20Sudut%20Nyaman%3C/text%3E%0A%20%20%20%20%3C/svg%3E"}, {"id": 8, "name": "Meja Samping Bulat", "cat": "meja", "tag": "Praktis", "price": 450000, "material": "Kayu Jati Belanda", "dimensi": "45 x 45 x 50 cm", "garansi": "1 Tahun", "desc": "Meja samping ringkas untuk meletakkan buku, cangkir, atau lampu.", "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23ebe2d7%22/%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%22200%22%20cy%3D%22235%22%20rx%3D%22115%22%20ry%3D%2218%22%20fill%3D%22%234d382b%22%20opacity%3D%220.12%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2290%22%20y%3D%22145%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%23a77d5d%22/%3E%3Crect%20x%3D%22115%22%20y%3D%22163%22%20width%3D%2214%22%20height%3D%2272%22%20fill%3D%22%234d382b%22/%3E%3Crect%20x%3D%22271%22%20y%3D%22163%22%20width%3D%2214%22%20height%3D%2272%22%20fill%3D%22%234d382b%22/%3E%3Crect%20x%3D%22135%22%20y%3D%22195%22%20width%3D%22130%22%20height%3D%228%22%20rx%3D%223%22%20fill%3D%22%23a77d5d%22%20opacity%3D%220.7%22/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22275%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2213%22%20fill%3D%22%234d382b%22%20opacity%3D%220.8%22%3EMeja%20Samping%20Bulat%3C/text%3E%0A%20%20%20%20%3C/svg%3E"}];
+const ARTICLES = [{"id": 1, "cat": "Tips Interior", "date": "28 Desember 2026", "read": "4 menit baca", "title": "Cara Memadukan Warna Krem dan Kayu agar Ruang Tamu Terasa Hangat", "excerpt": "Kombinasi warna bumi seperti krem, cokelat muda, dan aksen sage green mampu menciptakan suasana santai tanpa terasa sempit.", "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23ede3d7%22/%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%22200%22%20cy%3D%22235%22%20rx%3D%22115%22%20ry%3D%2218%22%20fill%3D%22%234d382b%22%20opacity%3D%220.12%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2285%22%20y%3D%22135%22%20width%3D%22230%22%20height%3D%2270%22%20rx%3D%2218%22%20fill%3D%22%2376533e%22/%3E%3Crect%20x%3D%2270%22%20y%3D%22155%22%20width%3D%2235%22%20height%3D%2262%22%20rx%3D%2210%22%20fill%3D%22%234d382b%22/%3E%3Crect%20x%3D%22295%22%20y%3D%22155%22%20width%3D%2235%22%20height%3D%2262%22%20rx%3D%2210%22%20fill%3D%22%234d382b%22/%3E%3Crect%20x%3D%22105%22%20y%3D%22175%22%20width%3D%2290%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23fffdf9%22%20opacity%3D%220.35%22/%3E%3Crect%20x%3D%22205%22%20y%3D%22175%22%20width%3D%2290%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23fffdf9%22%20opacity%3D%220.35%22/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22275%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2213%22%20fill%3D%22%234d382b%22%20opacity%3D%220.8%22%3EInspirasi%20Warna%20Ruang%20Tamu%3C/text%3E%0A%20%20%20%20%3C/svg%3E"}, {"id": 2, "cat": "Perawatan", "date": "20 Desember 2026", "read": "3 menit baca", "title": "5 Langkah Mudah Merawat Furnitur Kayu Jati agar Awet Bertahun-tahun", "excerpt": "Hindari paparan sinar matahari langsung dan gunakan lap microfiber kering untuk menjaga kilau alami permukaan kayu matte.", "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23e5d8c8%22/%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%22200%22%20cy%3D%22235%22%20rx%3D%22115%22%20ry%3D%2218%22%20fill%3D%22%234d382b%22%20opacity%3D%220.12%22/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2290%22%20y%3D%22145%22%20width%3D%22220%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%23a77d5d%22/%3E%3Crect%20x%3D%22115%22%20y%3D%22163%22%20width%3D%2214%22%20height%3D%2272%22%20fill%3D%22%234d382b%22/%3E%3Crect%20x%3D%22271%22%20y%3D%22163%22%20width%3D%2214%22%20height%3D%2272%22%20fill%3D%22%234d382b%22/%3E%3Crect%20x%3D%22135%22%20y%3D%22195%22%20width%3D%22130%22%20height%3D%228%22%20rx%3D%223%22%20fill%3D%22%23a77d5d%22%20opacity%3D%220.7%22/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22275%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2213%22%20fill%3D%22%234d382b%22%20opacity%3D%220.8%22%3EPerawatan%20Kayu%20Alami%3C/text%3E%0A%20%20%20%20%3C/svg%3E"}, {"id": 3, "cat": "Pencahayaan", "date": "12 Desember 2026", "read": "3 menit baca", "title": "Memilih Lampu Warm White untuk Sudut Baca yang Cozy di Malam Hari", "excerpt": "Suhu warna 2700K–3000K membantu mata lebih rileks saat membaca buku atau bersantai sebelum tidur di kamar.", "img": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23f0e8dc%22/%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%22200%22%20cy%3D%22235%22%20rx%3D%22115%22%20ry%3D%2218%22%20fill%3D%22%234d382b%22%20opacity%3D%220.12%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M150%20135%20L250%20135%20L228%2080%20L172%2080%20Z%22%20fill%3D%22%2378836b%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22140%22%20r%3D%2214%22%20fill%3D%22%23fff7ed%22/%3E%3Crect%20x%3D%22195%22%20y%3D%22145%22%20width%3D%2210%22%20height%3D%2285%22%20fill%3D%22%234d382b%22/%3E%3Cellipse%20cx%3D%22200%22%20cy%3D%22230%22%20rx%3D%2245%22%20ry%3D%2210%22%20fill%3D%22%2378836b%22/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22275%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2213%22%20fill%3D%22%234d382b%22%20opacity%3D%220.8%22%3EPencahayaan%20Hangat%3C/text%3E%0A%20%20%20%20%3C/svg%3E"}];
+const WA_NUMBER = "6283153452509";
+let cart = [];
+
+const fmt = n => "Rp " + n.toLocaleString("id-ID");
+
+document.getElementById("heroImage").src = IMAGES.ruang;
+document.getElementById("inspirationImage").src = IMAGES.dapur;
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+// Render Produk
+function renderProducts(cat = "all") {
+  const list = cat === "all" ? PRODUCTS : PRODUCTS.filter(p => p.cat === cat);
+  document.getElementById("products").innerHTML = list.map(p => `
+    <article class="card">
+      <div class="thumb">
+        <span class="tag">${p.tag}</span>
+        <img src="${p.img}" alt="${p.name}">
+      </div>
+      <div class="card-body">
+        <h3>${p.name}</h3>
+        <p class="desc">${p.desc}</p>
+        <div class="card-bottom">
+          <span class="price">${fmt(p.price)}</span>
+          <button class="add" onclick="addToCart(${p.id})">+ Keranjang</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+// Render Artikel
+function renderArticles() {
+  document.getElementById("articlesGrid").innerHTML = ARTICLES.map(a => `
+    <article class="art-card">
+      <img src="${a.img}" alt="${a.title}">
+      <div class="art-body">
+        <div class="art-meta">${a.cat} · ${a.date} · ${a.read}</div>
+        <h3>${a.title}</h3>
+        <p>${a.excerpt}</p>
+        <a class="art-link" href="#kontak" onclick="showToast('Konsultasi artikel via form kontak di bawah')">Tanya Tips Ini →</a>
+      </div>
+    </article>
+  `).join("");
+}
+
+// Komparasi Produk
+const selA = document.getElementById("cmpA");
+const selB = document.getElementById("cmpB");
+PRODUCTS.forEach((p, idx) => {
+  selA.innerHTML += `<option value="${p.id}" ${idx === 0 ? "selected" : ""}>${p.name}</option>`;
+  selB.innerHTML += `<option value="${p.id}" ${idx === 2 ? "selected" : ""}>${p.name}</option>`;
+});
+
+function renderComparison() {
+  const a = PRODUCTS.find(p => p.id == selA.value) || PRODUCTS[0];
+  const b = PRODUCTS.find(p => p.id == selB.value) || PRODUCTS[1];
+  document.getElementById("compareTable").innerHTML = `
+    <thead>
+      <tr>
+        <th class="label-col">Spesifikasi</th>
+        <th>${a.name}</th>
+        <th>${b.name}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="label-col">Tampilan</td>
+        <td><img class="cmp-img" src="${a.img}" alt="${a.name}"></td>
+        <td><img class="cmp-img" src="${b.img}" alt="${b.name}"></td>
+      </tr>
+      <tr>
+        <td class="label-col">Harga</td>
+        <td><strong>${fmt(a.price)}</strong></td>
+        <td><strong>${fmt(b.price)}</strong></td>
+      </tr>
+      <tr>
+        <td class="label-col">Kategori</td>
+        <td style="text-transform:capitalize">${a.cat}</td>
+        <td style="text-transform:capitalize">${b.cat}</td>
+      </tr>
+      <tr>
+        <td class="label-col">Material</td>
+        <td>${a.material}</td>
+        <td>${b.material}</td>
+      </tr>
+      <tr>
+        <td class="label-col">Dimensi</td>
+        <td>${a.dimensi}</td>
+        <td>${b.dimensi}</td>
+      </tr>
+      <tr>
+        <td class="label-col">Garansi</td>
+        <td>${a.garansi}</td>
+        <td>${b.garansi}</td>
+      </tr>
+      <tr>
+        <td class="label-col">Aksi</td>
+        <td><button class="add" onclick="addToCart(${a.id})">+ Keranjang</button></td>
+        <td><button class="add" onclick="addToCart(${b.id})">+ Keranjang</button></td>
+      </tr>
+    </tbody>
+  `;
+}
+selA.addEventListener("change", renderComparison);
+selB.addEventListener("change", renderComparison);
+
+// Keranjang
+function addToCart(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  const item = cart.find(x => x.id === id);
+  if (item) item.qty++;
+  else cart.push({ ...p, qty: 1 });
+  updateCart();
+  showToast(p.name + " ditambahkan ke keranjang");
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(x => x.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+  updateCart();
+}
+
+function updateCart() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById("count").textContent = count;
+  document.getElementById("total").textContent = fmt(total);
+  const container = document.getElementById("cartItems");
+  if (cart.length === 0) {
+    container.innerHTML = '<div class="empty">Keranjang belanja masih kosong.</div>';
+    return;
+  }
+  container.innerHTML = cart.map(i => `
+    <div class="cart-item">
+      <div><strong>${i.name}</strong><small>${fmt(i.price)}</small></div>
+      <div class="qty">
+        <button onclick="changeQty(${i.id}, -1)">−</button>
+        <span>${i.qty}</span>
+        <button onclick="changeQty(${i.id}, 1)">+</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+document.querySelectorAll(".filter").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderProducts(btn.dataset.cat);
+  });
+});
+
+const overlay = document.getElementById("overlay");
+document.getElementById("openCart").addEventListener("click", () => overlay.classList.add("open"));
+document.getElementById("closeCart").addEventListener("click", () => overlay.classList.remove("open"));
+overlay.addEventListener("click", e => { if (e.target === overlay) overlay.classList.remove("open"); });
+
+document.getElementById("checkout").addEventListener("click", () => {
+  if (cart.length === 0) return showToast("Keranjang masih kosong!");
+  const lines = cart.map(i => `- ${i.name} (${i.qty}x) = ${fmt(i.price * i.qty)}`).join("\n");
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const text = `Halo FurniturCozy, saya ingin memesan:\n${lines}\n\nTotal: ${fmt(total)}`;
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
+});
+
+document.getElementById("contactForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("name").value.trim();
+  const message = document.getElementById("message").value.trim();
+  const text = `Halo Nabila / FurniturCozy,\nNama: ${name}\nPesan: ${message}`;
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
+});
+
+renderProducts();
+renderArticles();
+renderComparison();
+updateCart();
+</script>
+</body>
+</html>
